@@ -10,6 +10,7 @@
     <a asp-controller="Message"
        asp-action="MailDetail"
        asp-route-id="@Model.Id"
+       asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
        class="mail-message-row @(!Model.IsRead ? "is-unread" : "")">
 
         <span class="mail-message-star-space"></span>

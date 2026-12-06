@@ -17,16 +17,15 @@
 <section class="mail-detail-page">
     <div class="mail-detail-panel">
         <div class="mail-detail-toolbar">
-            <a asp-controller="Message"
-               asp-action="Sent"
+            <a href="@Model.ReturnUrl"
                class="mail-detail-back-button"
-               title="Gönderilen kutusuna dön">
+               title="Önceki sayfaya dön">
 
                 <span class="material-symbols-outlined">
                     arrow_back
                 </span>
 
-                <span>Gönderilenler</span>
+                <span>Geri dön</span>
             </a>
 
             <div class="mail-detail-toolbar-actions">
@@ -34,7 +33,7 @@
                       asp-action="MoveToTrash"
                       asp-route-id="@Model.Id"
                       asp-route-side="sender"
-                      asp-route-returnUrl="@Url.Action("Sent", "Message")"
+                      asp-route-returnUrl="@Model.ReturnUrl"
                       method="post">
 
                     <button type="submit"

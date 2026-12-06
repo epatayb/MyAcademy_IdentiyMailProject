@@ -55,6 +55,7 @@
                         <a asp-controller="Message"
                            asp-action="SentMailDetail"
                            asp-route-id="@item.Id"
+                           asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
                            class="mail-sent-row">
 
                             @if (!string.IsNullOrWhiteSpace(item.ReceiverProfileImageUrl))

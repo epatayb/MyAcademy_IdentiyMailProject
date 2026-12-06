@@ -287,7 +287,7 @@ namespace IdentiyMail.Web.Controllers
 
         #region Gelen mesaj detayı
         [HttpGet]
-        public async Task<IActionResult> MailDetail(int id)
+        public async Task<IActionResult> MailDetail(int id, string? returnUrl = null)
         {
             var userId = GetCurrentUserId();
 
@@ -326,7 +326,10 @@ namespace IdentiyMail.Web.Controllers
                 IsRead = message.IsRead,
                 IsImportant = message.IsImportant,
                 CategoryId = categoryId,
-                Categories = categories
+                Categories = categories,
+                ReturnUrl = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+                    ? returnUrl
+                    : Url.Action(nameof(Index)) ?? "/Message/Index"
             };
 
             return View(model);
@@ -425,7 +428,7 @@ namespace IdentiyMail.Web.Controllers
 
         #region Gönderilen mesaj detayı
         [HttpGet]
-        public async Task<IActionResult> SentMailDetail(int id)
+        public async Task<IActionResult> SentMailDetail(int id, string? returnUrl = null)
         {
             var userId = GetCurrentUserId();
 
@@ -458,7 +461,10 @@ namespace IdentiyMail.Web.Controllers
                 IsIncoming = false,
                 IsRead = message.IsRead,
                 CategoryId = categoryId,
-                Categories = categories
+                Categories = categories,
+                ReturnUrl = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+                    ? returnUrl
+                    : Url.Action(nameof(Sent)) ?? "/Message/Sent"
             };
 
             return View(model);
@@ -963,7 +969,7 @@ namespace IdentiyMail.Web.Controllers
         #region Mesajı çöp kutusundan geri yükleme
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> RestoreFromTrash(int id, string side)
+        public async Task<IActionResult> RestoreFromTrash(int id, string side, string? returnUrl)
         {
             var userId = GetCurrentUserId();
 
@@ -998,6 +1004,11 @@ namespace IdentiyMail.Web.Controllers
 
             await _context.SaveChangesAsync();
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
+
             return RedirectToAction(nameof(Trash));
         }
         #endregion
@@ -1005,7 +1016,7 @@ namespace IdentiyMail.Web.Controllers
         #region Mesajı çöp kutusundan silme
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteFromTrash(int id, string side)
+        public async Task<IActionResult> DeleteFromTrash(int id, string side, string? returnUrl)
         {
             var userId = GetCurrentUserId();
 
@@ -1038,6 +1049,11 @@ namespace IdentiyMail.Web.Controllers
             }
 
             await _context.SaveChangesAsync();
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
 
             return RedirectToAction(nameof(Trash));
         }

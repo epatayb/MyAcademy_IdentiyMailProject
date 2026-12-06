@@ -47,6 +47,7 @@
                     <a asp-controller="Message"
                        asp-action="@(item.IsIncoming ? "MailDetail" : "SentMailDetail")"
                        asp-route-id="@item.Id"
+                       asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
                        class="category-filter-message-row">
 
                         @if (!string.IsNullOrWhiteSpace(item.ContactProfileImageUrl))

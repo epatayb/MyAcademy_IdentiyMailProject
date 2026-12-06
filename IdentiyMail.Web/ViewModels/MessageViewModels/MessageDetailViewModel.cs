@@ -6,6 +6,8 @@ namespace IdentiyMail.Web.ViewModels.MessageViewModels
     {
         public int Id { get; set; }
 
+        public string ReturnUrl { get; set; } = string.Empty;
+
         public string ContactFullName { get; set; } = string.Empty;
 
         public string ContactEmail { get; set; } = string.Empty;

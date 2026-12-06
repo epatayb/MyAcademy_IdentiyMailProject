@@ -125,6 +125,7 @@
                                       asp-action="RestoreFromTrash"
                                       asp-route-id="@item.Id"
                                       asp-route-side="@(item.IsIncoming ? "receiver" : "sender")"
+                                      asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
                                       method="post"
                                       class="mail-trash-restore-form">
 
@@ -141,6 +142,7 @@
                                       asp-action="DeleteFromTrash"
                                       asp-route-id="@item.Id"
                                       asp-route-side="@(item.IsIncoming ? "receiver" : "sender")"
+                                      asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
                                       method="post">
 
                                     <button type="submit" class="mail-trash-delete-button" title="Mesajı Sil">
