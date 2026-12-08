@@ -1,109 +1,218 @@
 ﻿@model AccountDto
 
 @{
-    ViewData["Title"] = "Hesabım";
+    ViewData["Title"] = "Hesap Ayarları";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-8">
+<div class="mail-account-page">
 
-        <div class="card shadow-sm border-0">
+    <div class="mail-account-page-header">
+        <div>
+            <span class="mail-account-eyebrow">HESAP YÖNETİMİ</span>
+            <h1>Hesap ayarları</h1>
+            <p>Profil bilgilerinizi görüntüleyebilir ve güncelleyebilirsiniz.</p>
+        </div>
+    </div>
 
-            <div class="card-body p-4">
-                <h3 class="mb-1">Hesabım</h3>
+    @if (TempData["AccountSuccess"] is not null)
+    {
+        <div class="mail-account-alert" role="alert">
+            <span class="material-symbols-outlined">check_circle</span>
+            @TempData["AccountSuccess"]
+        </div>
+    }
 
-                <p class="text-muted mb-4">
-                    Hesap bilgilerinizi görüntüleyebilir ve güncelleyebilirsiniz.
-                </p>
+    <div class="mail-account-grid">
 
-                @if (TempData["AccountSuccess"] is not null)
-                {
-                    <div class="alert alert-success">
-                        @TempData["AccountSuccess"]
-                    </div>
-                }
-
-                <div class="text-center mb-4">
-                    @if (!string.IsNullOrWhiteSpace(Model.ProfileImageUrl))
-                    {
-                        <img src="@Model.ProfileImageUrl"
-                             alt="Profil Fotoğrafı"
-                             class="rounded-circle"
-                             style="width: 110px; height: 110px; object-fit: cover;" />
-                    }
-                    else
-                    {
-                        <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center"
-                             style="width: 110px; height: 110px; font-size: 36px">
-                            @Model.FirstName.FirstOrDefault()
-                        </div>
-                    }
+        <section class="mail-account-card">
+            <div class="mail-account-card-header">
+                <div>
+                    <h2>Profil bilgileri</h2>
+                    <p>Kişisel bilgilerinizi buradan düzenleyebilirsiniz.</p>
                 </div>
-
-                <form asp-controller="Account" asp-action="Index" method="post" enctype="multipart/form-data">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                    <div class="mb-4">
-                        <label asp-for="ProfileImage" class="form-control">Profil Fotoğrafı</label>
-                        <input asp-for="ProfileImage" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
-                        <span asp-validation-for="ProfileImage" class="text-danger"></span>
-                        <div class="form-text">Sadece .jpg, .jpeg, .png ve .webp uzantılı dosyalar yüklenebilir. Maksimum boyut 2 MB.</div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="FirstName" class="form-label">
-                                Ad
-                            </label>
-                            <input asp-for="FirstName" class="form-control" />
-                            <span asp-validation-for="FirstName" class="text-danger"></span>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="LastName" class="form-label">
-                                Soyad
-                            </label>
-                            <input asp-for="LastName" class="form-control" />
-                            <span asp-validation-for="LastName" class="text-danger"></span>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">
-                            Kullanıcı Adı
-                        </label>
-                        <input class="form-control" value="@Model.UserName" disabled />
-                    </div>
-
-                    <div class="mb-4">
-                        <label class="form-label">
-                            Email
-                        </label>
-                        <input value="@Model.Email" class="form-control" disabled />
-                    </div>
-
-                    <div class="d-flex gap-2">
-
-                        <button type="submit"
-                                class="btn btn-dark">
-                            Değişiklikleri Kaydet
-                        </button>
-
-                        <a asp-controller="Account"
-                           asp-action="ChangePassword"
-                           class="btn btn-outline-secondary">
-                            Şifreyi Değiştir
-                        </a>
-                    </div>
-
-                </form>
+                <span class="material-symbols-outlined">person</span>
             </div>
 
-        </div>
+            <form asp-controller="Account"
+                  asp-action="Index"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="mail-account-form">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="mail-account-validation">
+                </div>
+
+                <div class="mail-account-profile">
+                    <div class="mail-account-avatar">
+                        @if (!string.IsNullOrWhiteSpace(Model.ProfileImageUrl))
+                        {
+                            <img src="@Model.ProfileImageUrl"
+                                 alt="Profil fotoğrafı" />
+                        }
+                        else
+                        {
+                            <span>@Model.FirstName.FirstOrDefault().ToString().ToUpperInvariant()</span>
+                        }
+                    </div>
+
+                    <div class="mail-account-profile-info">
+                        <strong>@Model.FirstName @Model.LastName</strong>
+                        <span>@Model.Email</span>
+
+
+                        <div class="mail-account-file-section">
+                            <span class="mail-account-file-title">Profil fotoğrafı</span>
+
+                            <div class="mail-account-file-picker">
+                                <input asp-for="ProfileImage"
+                                       type="file"
+                                       class="mail-account-file-input"
+                                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                       aria-describedby="profileImageHelp" />
+
+                                <label asp-for="ProfileImage" class="mail-account-file-label">
+                                    <span class="material-symbols-outlined">upload</span>
+                                    Fotoğraf Seç
+                                </label>
+
+                                <span class="mail-account-file-name" data-profile-image-name>
+                                    Dosya seçilmedi
+                                </span>
+
+                                <button type="button"
+                                        class="mail-account-file-clear"
+                                        data-profile-image-clear
+                                        aria-label="Seçilen dosyayı kaldır"
+                                        title="Dosyayı kaldır"
+                                        hidden>
+                                    <span class="material-symbols-outlined">close</span>
+                                </button>
+                            </div>
+
+                            <span asp-validation-for="ProfileImage"
+                                  class="mail-account-validation"></span>
+
+                            <div id="profileImageHelp" class="mail-account-file-help">
+                                JPG, PNG veya WEBP. Maksimum 2 MB.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mail-account-divider"></div>
+
+                <div class="mail-account-fields">
+
+                    <div class="mail-account-field">
+                        <label asp-for="FirstName">Ad</label>
+                        <input asp-for="FirstName"
+                               class="mail-account-input"
+                               autocomplete="given-name" />
+                        <span asp-validation-for="FirstName"
+                              class="mail-account-validation">
+                        </span>
+                    </div>
+
+                    <div class="mail-account-field">
+                        <label asp-for="LastName">Soyad</label>
+                        <input asp-for="LastName"
+                               class="mail-account-input"
+                               autocomplete="family-name" />
+                        <span asp-validation-for="LastName"
+                              class="mail-account-validation">
+                        </span>
+                    </div>
+
+                    <div class="mail-account-field">
+                        <label>Kullanıcı adı</label>
+                        <input value="@Model.UserName"
+                               class="mail-account-input is-readonly"
+                               readonly />
+                    </div>
+
+                    <div class="mail-account-field">
+                        <label>E-posta adresi</label>
+                        <input value="@Model.Email"
+                               class="mail-account-input is-readonly"
+                               readonly />
+                    </div>
+
+                </div>
+
+                <div class="mail-account-actions">
+                    <button type="submit" class="mail-account-primary-button">
+                        <span class="material-symbols-outlined">save</span>
+                        Değişiklikleri Kaydet
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="mail-account-card mail-account-security-card">
+
+            <div class="mail-account-card-header">
+                <div>
+                    <h2>Hesap güvenliği</h2>
+                    <p>Hesabınızın güvenliğini yönetin.</p>
+                </div>
+                <span class="material-symbols-outlined">shield_lock</span>
+            </div>
+
+            <div class="mail-account-security-content">
+                <div class="mail-account-security-icon">
+                    <span class="material-symbols-outlined">lock</span>
+                </div>
+
+                <div>
+                    <h3>Şifre</h3>
+                    <p>
+                        Hesabınızın güvenliği için şifrenizi düzenli olarak
+                        güncel tutabilirsiniz.
+                    </p>
+                </div>
+            </div>
+
+            <a asp-controller="Account"
+               asp-action="ChangePassword"
+               class="mail-account-secondary-button">
+                Şifreyi Değiştir
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+
+        </section>
+
     </div>
 </div>
 
-@section Scripts
-{
+@section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.getElementById("ProfileImage");
+            const fileName = document.querySelector("[data-profile-image-name]");
+            const clearButton = document.querySelector("[data-profile-image-clear]");
+
+            if (!input || !fileName || !clearButton) return;
+
+            input.addEventListener("change", function () {
+                const hasFile = input.files.length > 0;
+
+                fileName.textContent = hasFile
+                    ? input.files[0].name
+                    : "Dosya seçilmedi";
+
+                clearButton.hidden = !hasFile;
+            });
+
+            clearButton.addEventListener("click", function () {
+                input.value = "";
+                fileName.textContent = "Dosya seçilmedi";
+                clearButton.hidden = true;
+            });
+        });
+    </script>
 }

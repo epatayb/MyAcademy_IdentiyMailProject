@@ -2271,3 +2271,794 @@ body {
 }
 
 /* #endregion */
+
+
+/* #region Hesap ayarları */
+
+.mail-account-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px;
+}
+
+.mail-account-page-header {
+    margin-bottom: 22px;
+}
+
+.mail-account-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--mail-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.mail-account-page-header h1 {
+    margin: 0;
+    color: var(--mail-text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mail-account-page-header p {
+    margin: 6px 0 0;
+    color: var(--mail-text-muted);
+    font-size: 12px;
+}
+
+.mail-account-alert {
+    margin-bottom: 18px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #abefc6;
+    border-radius: var(--mail-radius-md);
+    background: #ecfdf3;
+    color: #067647;
+    font-size: 12px;
+}
+
+    .mail-account-alert .material-symbols-outlined {
+        font-size: 19px;
+    }
+
+.mail-account-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.mail-account-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--mail-border);
+    border-radius: 10px;
+    background: var(--mail-surface);
+}
+
+.mail-account-card-header {
+    min-height: 76px;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--mail-border);
+}
+
+    .mail-account-card-header h2 {
+        margin: 0;
+        color: var(--mail-text);
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .mail-account-card-header p {
+        margin: 5px 0 0;
+        color: var(--mail-text-muted);
+        font-size: 11px;
+    }
+
+    .mail-account-card-header > .material-symbols-outlined {
+        color: #98a2b3;
+        font-size: 22px;
+    }
+
+.mail-account-form {
+    padding: 20px;
+}
+
+.mail-account-profile {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.mail-account-avatar {
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #dce6ff;
+    color: var(--mail-primary);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+    .mail-account-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.mail-account-profile-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+    .mail-account-profile-info > strong {
+        overflow: hidden;
+        max-width: 100%;
+        color: var(--mail-text);
+        font-size: 14px;
+        font-weight: 650;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mail-account-profile-info > span {
+        overflow: hidden;
+        max-width: 100%;
+        margin-top: 3px;
+        color: var(--mail-text-muted);
+        font-size: 11px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+/* #region Profil fotoğrafı yükleme */
+
+.mail-account-file-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mail-account-file-title {
+    color: var(--mail-text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mail-account-file-picker {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mail-account-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.mail-account-file-label {
+    min-height: 34px;
+    margin: 0;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--mail-border);
+    border-radius: var(--mail-radius-md);
+    background: var(--mail-surface);
+    color: var(--mail-text);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+    .mail-account-file-label:hover {
+        border-color: #c7d7ff;
+        background: var(--mail-surface-soft);
+        color: var(--mail-primary);
+    }
+
+    .mail-account-file-label .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+.mail-account-file-input:focus-visible + .mail-account-file-label {
+    outline: 2px solid var(--mail-primary);
+    outline-offset: 3px;
+}
+
+.mail-account-file-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--mail-text-muted);
+    font-size: 10px;
+}
+
+.mail-account-file-help {
+    color: var(--mail-text-muted);
+    font-size: 10px;
+}
+
+/* #endregion */
+
+
+.mail-account-file-clear {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mail-text-muted);
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+    .mail-account-file-clear:hover {
+        background: var(--mail-danger-soft);
+        color: var(--mail-danger);
+    }
+
+    .mail-account-file-clear .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+    .mail-account-file-clear[hidden] {
+        display: none;
+    }
+
+
+.mail-account-profile-info small {
+    margin-top: 5px;
+    color: var(--mail-text-muted);
+    font-size: 10px;
+}
+
+.mail-account-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: var(--mail-border);
+}
+
+.mail-account-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mail-account-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .mail-account-field label {
+        color: #475467;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+.mail-account-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 11px;
+    border: 1px solid var(--mail-border);
+    border-radius: 7px;
+    outline: 0;
+    background: #ffffff;
+    color: var(--mail-text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+    .mail-account-input:focus {
+        border-color: #9bb5f5;
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, .08);
+    }
+
+    .mail-account-input.is-readonly {
+        background: #f8f9fc;
+        color: var(--mail-text-muted);
+        cursor: default;
+    }
+
+.mail-account-validation {
+    color: var(--mail-danger);
+    font-size: 10px;
+}
+
+.mail-account-actions {
+    margin-top: 22px;
+    padding-top: 17px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--mail-border);
+}
+
+.mail-account-primary-button {
+    min-height: 39px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--mail-primary);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+    .mail-account-primary-button:hover {
+        background: var(--mail-primary-hover);
+    }
+
+    .mail-account-primary-button .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+.mail-account-security-card {
+    padding-bottom: 18px;
+}
+
+    .mail-account-security-card .mail-account-card-header {
+        margin-bottom: 20px;
+    }
+
+.mail-account-security-content {
+    padding: 0 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.mail-account-security-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #eef3ff;
+    color: var(--mail-primary);
+}
+
+    .mail-account-security-icon .material-symbols-outlined {
+        font-size: 20px;
+    }
+
+.mail-account-security-content h3 {
+    margin: 1px 0 5px;
+    color: var(--mail-text);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.mail-account-security-content p {
+    margin: 0;
+    color: var(--mail-text-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mail-account-secondary-button {
+    min-height: 38px;
+    margin: 20px 20px 0;
+    padding: 0 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--mail-border);
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--mail-text);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+    .mail-account-secondary-button:hover {
+        border-color: #c7d7ff;
+        background: #f5f8ff;
+        color: var(--mail-primary);
+    }
+
+    .mail-account-secondary-button .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+/* #endregion */
+
+
+/* #region Hesap ayarları - Tablet ve mobil */
+
+@media (max-width: 900px) {
+    .mail-account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mail-account-security-card {
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .mail-account-page {
+        padding: 16px 12px;
+    }
+
+    .mail-account-page-header {
+        margin-bottom: 16px;
+    }
+
+        .mail-account-page-header h1 {
+            font-size: 21px;
+        }
+
+    .mail-account-card-header {
+        min-height: 68px;
+        padding: 14px;
+    }
+
+    .mail-account-form {
+        padding: 15px;
+    }
+
+    .mail-account-profile {
+        gap: 12px;
+    }
+
+    .mail-account-avatar {
+        width: 64px;
+        height: 64px;
+        flex-basis: 64px;
+        font-size: 22px;
+    }
+
+    .mail-account-fields {
+        gap: 12px;
+    }
+
+    .mail-account-input {
+        height: 39px;
+    }
+
+    .mail-account-security-content {
+        padding: 0 15px;
+    }
+
+    .mail-account-secondary-button {
+        margin-right: 15px;
+        margin-left: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mail-account-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .mail-account-profile {
+        align-items: flex-start;
+    }
+
+    .mail-account-file-input {
+        max-width: 100%;
+    }
+
+    .mail-account-actions {
+        justify-content: stretch;
+    }
+
+    .mail-account-primary-button {
+        width: 100%;
+    }
+}
+
+/* #endregion */
+
+
+
+/* #region Şifre değiştirme sayfası */
+
+.mail-password-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+}
+
+.mail-password-page-header {
+    margin-bottom: 22px;
+}
+
+.mail-password-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--mail-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+}
+
+.mail-password-page-header h1 {
+    margin: 0;
+    color: var(--mail-text);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.mail-password-page-header p {
+    margin: 5px 0 0;
+    color: var(--mail-text-muted);
+    font-size: 12px;
+}
+
+.mail-password-card {
+    max-width: 700px;
+    overflow: hidden;
+    background: var(--mail-surface);
+    border: 1px solid var(--mail-border);
+    border-radius: 10px;
+}
+
+.mail-password-card-header {
+    min-height: 78px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--mail-border);
+}
+
+.mail-password-card-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #eef3ff;
+    color: var(--mail-primary);
+}
+
+    .mail-password-card-icon .material-symbols-outlined {
+        font-size: 21px;
+    }
+
+.mail-password-card-header h2 {
+    margin: 0;
+    color: var(--mail-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.mail-password-card-header p {
+    margin: 4px 0 0;
+    color: var(--mail-text-muted);
+    font-size: 10px;
+}
+
+.mail-password-card-body {
+    padding: 22px 20px;
+}
+
+    .mail-password-card-body form {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+.mail-password-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .mail-password-field label {
+        margin: 0;
+        color: var(--mail-text);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+.mail-password-input-wrap {
+    position: relative;
+}
+
+.mail-password-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 43px 0 12px;
+    border: 1px solid var(--mail-border);
+    border-radius: var(--mail-radius-md);
+    outline: none;
+    background: var(--mail-surface);
+    color: var(--mail-text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+    .mail-password-input::placeholder {
+        color: #98a2b3;
+    }
+
+    .mail-password-input:focus {
+        border-color: #9bb6f5;
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, .08);
+    }
+
+.mail-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #8b95a5;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+    .mail-password-toggle:hover {
+        background: var(--mail-surface-soft);
+        color: var(--mail-primary);
+    }
+
+    .mail-password-toggle .material-symbols-outlined {
+        font-size: 18px;
+    }
+
+.mail-password-field-error {
+    color: var(--mail-danger);
+    font-size: 10px;
+}
+
+.mail-password-validation:empty {
+    display: none;
+}
+
+.mail-password-validation ul {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #fecdca;
+    border-radius: var(--mail-radius-md);
+    background: var(--mail-danger-soft);
+    color: var(--mail-danger);
+    font-size: 11px;
+    list-style: none;
+}
+
+.mail-password-actions {
+    margin-top: 5px;
+    padding-top: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--mail-border);
+}
+
+.mail-password-submit {
+    min-height: 38px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: var(--mail-radius-md);
+    background: var(--mail-primary);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+    .mail-password-submit:hover {
+        background: var(--mail-primary-hover);
+    }
+
+    .mail-password-submit .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+.mail-password-back {
+    min-height: 38px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--mail-border);
+    border-radius: var(--mail-radius-md);
+    background: var(--mail-surface);
+    color: var(--mail-text-muted);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all .15s ease;
+}
+
+    .mail-password-back:hover {
+        background: var(--mail-surface-soft);
+        color: var(--mail-text);
+    }
+
+/* #endregion */
+
+
+/* #region Şifre değiştirme mobil görünümü */
+
+@media (max-width: 768px) {
+
+    .mail-password-page {
+        padding: 18px 12px 28px;
+    }
+
+    .mail-password-page-header h1 {
+        font-size: 20px;
+    }
+
+    .mail-password-card-header {
+        padding: 14px;
+    }
+
+    .mail-password-card-body {
+        padding: 17px 14px;
+    }
+
+    .mail-password-actions {
+        flex-wrap: wrap;
+    }
+
+    .mail-password-submit {
+        flex: 1;
+    }
+}
+
+/* #endregion */

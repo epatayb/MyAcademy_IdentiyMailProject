@@ -25,6 +25,11 @@ builder.Services.AddIdentity<AppUser, AppRole>(options =>
     .AddErrorDescriber<CustomErrorDescriber>()
     .AddDefaultTokenProviders();
 
+builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+{
+    options.TokenLifespan = TimeSpan.FromMinutes(30);
+});
+
 builder.Services.AddAuthentication();
 
 builder.Services.ConfigureApplicationCookie(config =>
