@@ -84,74 +84,80 @@
                             </span>
                         </div>
 
-                        @if (item.DaysUntilDeletion.HasValue && item.DaysUntilDeletion.Value <= 7)
-                        {
-                            <span class="mail-trash-expiry-warning">
-                                @if (item.DaysUntilDeletion.Value <= 0)
-                                {
-                                    <text>Son gün! Bugün silinecektir</text>
-                                }
-                                else
-                                {
-                                    <text>@item.DaysUntilDeletion.Value gün sonra silinecektir.</text>
-                                }
-                            </span>
-                        }
-
                         <div class="mail-trash-actions">
 
-                            <time class="mail-message-date" datetime="@item.SendDate.ToString("O")">
-                                @if (item.SendDate.Date == DateTime.Today)
-                                {
-                                    @item.SendDate.ToString("HH:mm")
-                                }
-                                else if (item.SendDate.Date == DateTime.Today.AddDays(-1))
-                                {
-                                    <text>Dün</text>
-                                }
-                                else if (item.SendDate.Year == DateTime.Today.Year)
-                                {
-                                    @item.SendDate.ToString("dd MMM", trCulture)
-                                }
-                                else
-                                {
-                                    @item.SendDate.ToString("dd MMM yyyy", trCulture)
-                                }
-                            </time>
-                                                        
-                            <div class="mail-trash-action-buttons">
+                            @if (item.DaysUntilDeletion.HasValue && item.DaysUntilDeletion.Value <= 7)
+                            {
+                                <span class="mail-trash-expiry-warning">
+                                    <span class="material-symbols-outlined">schedule</span>
 
-                                <form asp-controller="Message"
-                                      asp-action="RestoreFromTrash"
-                                      asp-route-id="@item.Id"
-                                      asp-route-side="@(item.IsIncoming ? "receiver" : "sender")"
-                                      asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
-                                      method="post"
-                                      class="mail-trash-restore-form">
+                                    @if (item.DaysUntilDeletion.Value <= 0)
+                                    {
+                                        <text>Son gün! Bugün silinecektir</text>
+                                    }
+                                    else
+                                    {
+                                        <text>@item.DaysUntilDeletion.Value gün sonra silinecektir.</text>
+                                    }
+                                </span>
+                            }
 
-                                    <button type="submit" class="mail-trash-restore-button" title="Mesajı geri yükle">
-                                        <span class="material-symbols-outlined">
-                                            restore_from_trash
-                                        </span>
+                            <div class="mail-trash-action-footer">
 
-                                        <span>Geri Yükle</span>
-                                    </button>
-                                </form>
+                                <time class="mail-message-date" datetime="@item.SendDate.ToString("O")">
+                                    @if (item.SendDate.Date == DateTime.Today)
+                                    {
+                                        @item.SendDate.ToString("HH:mm")
+                                    }
+                                    else if (item.SendDate.Date == DateTime.Today.AddDays(-1))
+                                    {
+                                        <text>Dün</text>
+                                    }
+                                    else if (item.SendDate.Year == DateTime.Today.Year)
+                                    {
+                                        @item.SendDate.ToString("dd MMM", trCulture)
+                                    }
+                                    else
+                                    {
+                                        @item.SendDate.ToString("dd MMM yyyy", trCulture)
+                                    }
+                                </time>
 
-                                <form asp-controller="Message"
-                                      asp-action="DeleteFromTrash"
-                                      asp-route-id="@item.Id"
-                                      asp-route-side="@(item.IsIncoming ? "receiver" : "sender")"
-                                      asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
-                                      method="post">
+                                <div class="mail-trash-action-buttons">
 
-                                    <button type="submit" class="mail-trash-delete-button" title="Mesajı Sil">
-                                        <span class="material-symbols-outlined">delete_forever</span>
-                                        <span>Sil</span>
-                                    </button>
-                                </form>
+                                    <form asp-controller="Message"
+                                          asp-action="RestoreFromTrash"
+                                          asp-route-id="@item.Id"
+                                          asp-route-side="@(item.IsIncoming ? "receiver" : "sender")"
+                                          asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
+                                          method="post"
+                                          class="mail-trash-restore-form">
+
+                                        <button type="submit" class="mail-trash-restore-button" title="Mesajı geri yükle">
+                                            <span class="material-symbols-outlined">
+                                                restore_from_trash
+                                            </span>
+                                            <span>Geri Yükle</span>
+                                        </button>
+                                    </form>
+
+                                    <form asp-controller="Message"
+                                          asp-action="DeleteFromTrash"
+                                          asp-route-id="@item.Id"
+                                          asp-route-side="@(item.IsIncoming ? "receiver" : "sender")"
+                                          asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")"
+                                          method="post">
+
+                                        <button type="submit" class="mail-trash-delete-button" title="Mesajı Sil">
+                                            <span class="material-symbols-outlined">delete_forever</span>
+                                            <span>Sil</span>
+                                        </button>
+                                    </form>
+
+                                </div>
                             </div>
                         </div>
+
                     </div>
                 }
             </div>

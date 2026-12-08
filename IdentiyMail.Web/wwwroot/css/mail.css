@@ -1127,24 +1127,36 @@ body {
 
 .mail-trash-actions {
     justify-self: end;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 6px;
 }
 
-    .mail-trash-actions .mail-message-date {
-        justify-self: auto;
-    }
+.mail-trash-action-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.mail-trash-actions .mail-message-date {
+    justify-self: auto;
+}
 
 .mail-trash-action-buttons {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
 }
 
     .mail-trash-action-buttons form {
         margin: 0;
+        flex: 0 0 auto;
     }
 
 .mail-trash-delete-button {
@@ -1161,6 +1173,7 @@ body {
     font-size: 11px;
     font-weight: 500;
     cursor: pointer;
+    white-space: nowrap;
 }
 
     .mail-trash-delete-button:hover {
@@ -1174,16 +1187,20 @@ body {
 /* #region Çöp kutusu silinme uyarısı */
 
 .mail-trash-expiry-warning {
+    max-width: 100%;
     display: flex;
     align-items: center;
     gap: 4px;
     color: var(--mail-danger);
     font-size: 10px;
     font-weight: 600;
-    white-space: nowrap;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: right;
 }
 
     .mail-trash-expiry-warning .material-symbols-outlined {
+        flex: 0 0 auto;
         font-size: 14px;
     }
 
@@ -1199,7 +1216,7 @@ body {
         min-height: 108px;
         padding: 11px 10px;
         grid-template-columns: 34px minmax(0, 1fr) auto;
-        grid-template-rows: auto auto auto auto;
+        grid-template-rows: auto auto auto;
         column-gap: 9px;
         row-gap: 5px;
         align-items: start;
@@ -1207,7 +1224,7 @@ body {
 
         .mail-trash-row .mail-message-avatar {
             grid-column: 1;
-            grid-row: 1 / 5;
+            grid-row: 1 / 4;
             align-self: start;
             margin-top: 1px;
         }
@@ -1241,35 +1258,40 @@ body {
         max-width: 48%;
     }
 
-    .mail-trash-expiry-warning {
+    .mail-trash-actions {
         grid-column: 2 / 4;
         grid-row: 3;
-        min-width: 0;
+        width: 100%;
+        justify-self: stretch;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .mail-trash-expiry-warning {
+        align-self: flex-start;
+        text-align: left;
         white-space: normal;
         line-height: 1.25;
     }
 
-    .mail-trash-actions {
-        grid-column: 2 / 4;
-        grid-row: 4;
+    .mail-trash-action-footer {
         width: 100%;
-        justify-self: stretch;
-        display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
     }
 
-        .mail-trash-actions .mail-message-date {
-            margin: 0;
-            justify-self: start;
-            font-size: 10px;
-        }
+    .mail-trash-actions .mail-message-date {
+        margin: 0;
+        justify-self: start;
+        font-size: 10px;
+    }
 
     .mail-trash-action-buttons {
         margin-left: auto;
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         gap: 6px;
     }
