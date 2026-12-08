@@ -1,0 +1,10 @@
+﻿@model int
+
+@if (Model > 0)
+{
+    <span class="mail-nav-badge"
+          title="@Model okunmamış mesaj"
+          aria-label="@Model okunmamış mesaj">
+        @(Model > 99 ? "99+" : Model)
+    </span>
+}

@@ -64,6 +64,8 @@
             </span>
 
             <span>Gelen Kutusu</span>
+
+            @await Component.InvokeAsync("UnreadMessageCount")
         </a>
 
         <a asp-controller="Message"

@@ -184,6 +184,31 @@ body {
         color: var(--mail-primary);
     }
 
+
+.mail-nav-badge {
+    min-width: 22px;
+    height: 22px;
+    margin-left: auto;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: #eaf0ff;
+    color: var(--mail-primary);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.mail-nav-item.is-active .mail-nav-badge {
+    background: var(--mail-primary);
+    color: #ffffff;
+}
+
+
 .mail-sidebar-footer {
     margin-top: auto;
     padding: 10px 8px 14px;
