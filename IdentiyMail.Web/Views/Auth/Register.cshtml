@@ -1,35 +1,216 @@
 ﻿@model RegisterDto
+
 @{
     ViewData["Title"] = "Kayıt Ol";
 }
 
-<h1>Kullanıcı Kaydı</h1>
+<div class="auth-panel auth-register-panel">
+    <div class="auth-header">
+        <span class="auth-eyebrow">YENİ HESAP</span>
+        <h1>Hesabınızı oluşturun</h1>
+        <p>Başlamak için aşağıdaki bilgileri doldurun.</p>
+    </div>
 
-<form method="post">
-    <label>Ad</label>
-    <input type="type" asp-for="FirstName" class="form-control" required/>
-    <br />
+    <form asp-controller="Auth"
+          asp-action="Register"
+          method="post"
+          class="auth-form auth-register-form">
 
-    <label>Soyad</label>
-    <input type="type" asp-for="LastName" class="form-control" required/>
-    <br />
+        <div asp-validation-summary="All"
+             class="auth-validation"
+             role="alert">
+        </div>
 
-    <label>Kullanıcı Adı</label>
-    <input type="type" asp-for="UserName" class="form-control" required/>
-    <br />
+        <div class="auth-register-name-row">
 
-    <label>Email</label>
-    <input type="email" asp-for="Email" class="form-control" required />
-    <br />
+            <div class="auth-field">
+                <label asp-for="FirstName" class="auth-label">Ad</label>
+                <input asp-for="FirstName"
+                       type="text"
+                       class="auth-input"
+                       placeholder="Adınız"
+                       autocomplete="given-name" />
+                <span asp-validation-for="FirstName" class="auth-validation"></span>
+            </div>
 
-    <label>Şifre</label>
-    <input type="password" asp-for="Password" class="form-control" required />
-    <br />
-    
-    <label>Şifre Tekrar</label>
-    <input type="password" asp-for="ConfirmPassword" class="form-control" required />
-    <br />
+            <div class="auth-field">
+                <label asp-for="LastName" class="auth-label">Soyad</label>
+                <input asp-for="LastName"
+                       type="text"
+                       class="auth-input"
+                       placeholder="Soyadınız"
+                       autocomplete="family-name" />
+                <span asp-validation-for="LastName" class="auth-validation"></span>
+            </div>
 
-    <span class="text-danger">@Html.ValidationSummary()</span>
-    <button class="btn btn-outline-dark">Kayıt Ol</button>
-</form>
+        </div>
+        
+        <div class="auth-field">
+            <label asp-for="UserName" class="auth-label">Kullanıcı adı</label>
+            <input asp-for="UserName"
+                   type="text"
+                   class="auth-input"
+                   placeholder="Kullanıcı adınız"
+                   autocomplete="username" />
+            <span asp-validation-for="UserName" class="auth-validation"></span>
+        </div>
+
+        <div class="auth-field">
+            <label asp-for="Email" class="auth-label">E-posta adresi</label>
+            <input asp-for="Email"
+                   type="email"
+                   class="auth-input"
+                   placeholder="ornek@mail.com"
+                   autocomplete="email" />
+            <span asp-validation-for="Email" class="auth-validation"></span>
+        </div>
+
+        <div class="auth-field">
+            <label asp-for="Password" class="auth-label">Şifre</label>
+
+            <div class="auth-password-wrapper">
+                <input asp-for="Password"
+                       type="password"
+                       class="auth-input"
+                       placeholder="Şifrenizi oluşturun"
+                       autocomplete="new-password" />
+
+                <button type="button"
+                        class="auth-password-toggle"
+                        data-password-toggle
+                        aria-label="Şifreyi göster"
+                        aria-pressed="false">
+
+                    <svg class="password-eye"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="20" height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                    <svg class="password-eye-off"
+                         style="display: none;"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="20" height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="m3 3 18 18"/>
+                        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                        <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16.7 16.7 0 0 1-3.1 3.9"/>
+                        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1 0 1.9-.2 2.8-.5"/>
+                    </svg>
+                </button>
+            </div>
+
+            <span asp-validation-for="Password" class="auth-validation"></span>
+        </div>
+
+        <div class="auth-field">
+            <label asp-for="ConfirmPassword" class="auth-label">Şifre tekrarı</label>
+
+            <div class="auth-password-wrapper">
+                <input asp-for="ConfirmPassword"
+                       type="password"
+                       class="auth-input"
+                       placeholder="Şifrenizi tekrar girin"
+                       autocomplete="new-password" />
+
+                <button type="button"
+                        class="auth-password-toggle"
+                        data-password-toggle
+                        aria-label="Şifreyi göster"
+                        aria-pressed="false">
+
+                    <svg class="password-eye"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="20" height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                    <svg class="password-eye-off"
+                         style="display: none;"
+                         xmlns="http://www.w3.org/2000/svg"
+                         width="20" height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="m3 3 18 18"/>
+                        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                        <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16.7 16.7 0 0 1-3.1 3.9"/>
+                        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1 0 1.9-.2 2.8-.5"/>
+                    </svg>
+                </button>
+            </div>
+
+            <span asp-validation-for="ConfirmPassword" class="auth-validation"></span>
+        </div>
+
+        <button type="submit" class="auth-primary-btn">
+            Hesap Oluştur
+        </button>
+    </form>
+
+    <div class="auth-bottom-text">
+        Zaten hesabınız var mı?
+        <a asp-controller="Auth"
+           asp-action="Login"
+           class="auth-link">
+            Giriş yapın
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const passwordButtons = document.querySelectorAll("[data-password-toggle]");
+
+            passwordButtons.forEach(function (toggleButton) {
+                const wrapper = toggleButton.closest(".auth-password-wrapper");
+                const passwordInput = wrapper.querySelector("input");
+                const eyeIcon = toggleButton.querySelector(".password-eye");
+                const eyeOffIcon = toggleButton.querySelector(".password-eye-off");
+
+                toggleButton.addEventListener("click", function () {
+                    const showPassword = passwordInput.type === "password";
+
+                    passwordInput.type = showPassword ? "text" : "password";
+
+                    eyeIcon.style.display = showPassword ? "none" : "block";
+                    eyeOffIcon.style.display = showPassword ? "block" : "none";
+
+                    toggleButton.setAttribute(
+                        "aria-label",
+                        showPassword ? "Şifreyi gizle" : "Şifreyi göster"
+                    );
+
+                    toggleButton.setAttribute("aria-pressed", showPassword);
+
+                    passwordInput.focus();
+                });
+            });
+        });
+    </script>
+}

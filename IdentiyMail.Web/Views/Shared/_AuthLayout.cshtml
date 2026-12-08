@@ -3,10 +3,17 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
 
     <title>@ViewData["Title"] - Identity Mail</title>
 
     @* #region Stil dosyaları *@
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
@@ -15,17 +22,67 @@
           asp-append-version="true" />
 
     <link rel="stylesheet"
+          href="~/css/auth.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
           href="~/IdentiyMail.Web.styles.css"
           asp-append-version="true" />
     @* #endregion *@
 </head>
 
-<body>
+<body class="auth-body">
 
-    @* #region Auth sayfa içeriği *@
-    <main role="main">
-        @RenderBody()
-    </main>
+    @* #region Auth sayfa düzeni *@
+    <div class="auth-page">
+
+        <aside class="auth-aside">
+            <a asp-controller="Auth"
+               asp-action="Login"
+               class="auth-brand">
+                <span class="auth-brand-icon">i</span>
+                <span>Identity Mail</span>
+            </a>
+
+            <div class="auth-aside-content">
+                <span class="auth-eyebrow">E-POSTA YÖNETİMİ</span>
+
+                <h1>
+                    İletişiminiz
+                    <span>tek bir yerde.</span>
+                </h1>
+
+                <p>
+                    E-postalarınızı kolayca yönetin,
+                    düzenleyin ve iletişiminizi kontrol altında tutun.
+                </p>
+            </div>
+
+            <div class="auth-aside-footer">
+                <span>Güvenli.</span>
+                <span>Düzenli.</span>
+                <span>Kolay.</span>
+            </div>
+
+            <div class="auth-decoration auth-decoration-one"
+                 aria-hidden="true"></div>
+
+            <div class="auth-decoration auth-decoration-two"
+                 aria-hidden="true"></div>
+        </aside>
+
+        <main class="auth-main">
+            <div class="auth-content">
+                @RenderBody()
+            </div>
+
+            <footer class="auth-footer">
+                <span>© @DateTime.Now.Year Identity Mail</span>
+                <span>Her şey kontrolünüz altında.</span>
+            </footer>
+        </main>
+
+    </div>
     @* #endregion *@
 
     @* #region Script dosyaları *@
