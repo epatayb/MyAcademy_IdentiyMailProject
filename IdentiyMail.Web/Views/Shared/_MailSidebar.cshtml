@@ -112,6 +112,22 @@
 
             <span>Çöp kutusu</span>
         </a>
+
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="mail-nav-item @(string.Equals(currentController, "Admin", StringComparison.OrdinalIgnoreCase) ? "is-active" : "")">
+
+                <span class="material-symbols-outlined">
+                    admin_panel_settings
+                </span>
+
+                <span>Yönetim Paneli</span>
+            </a>
+        }
+
     </nav>
     @* #endregion *@
 

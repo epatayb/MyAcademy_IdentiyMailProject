@@ -1,0 +1,109 @@
+﻿@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Identity Mail Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-shell">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <a asp-controller="Admin" asp-action="Index">
+                    <span class="admin-brand-icon">
+                        <span class="material-symbols-outlined">mail</span>
+                    </span>
+
+                    <span class="admin-brand-text">
+                        <strong>Identity Mail</strong>
+                        <small>Yönetim Paneli</small>
+                    </span>
+                </a>
+            </div>
+
+            <span class="admin-nav-label">YÖNETİM</span>
+
+            <nav class="admin-nav">
+
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="admin-nav-item @(string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase) ? "is-active" : "")">
+
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Genel Bakış</span>
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Users"
+                   class="admin-nav-item @(string.Equals(currentAction, "Users", StringComparison.OrdinalIgnoreCase) ? "is-active" : "")">
+
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Kullanıcılar</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+
+                <a asp-controller="Message"
+                   asp-action="Index"
+                   class="admin-back-link">
+
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    <span>Posta Kutusuna Dön</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div>
+                    <span class="admin-topbar-eyebrow">IDENTITY MAIL / ADMIN</span>
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+
+                <div class="admin-user-chip">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                    <span>@User.Identity?.Name</span>
+                </div>
+
+            </header>
+
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+
+        </div>
+
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

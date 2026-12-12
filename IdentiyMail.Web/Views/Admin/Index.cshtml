@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Genel Bakış";
+}
+
+<div class="admin-page-heading">
+    <div>
+        <span class="admin-eyebrow">YÖNETİM MERKEZİ</span>
+        <h2>Genel Bakış</h2>
+        <p>Identity Mail sisteminin yönetim alanına hoş geldiniz.</p>
+    </div>
+</div>
+
+<section class="admin-welcome-card">
+
+    <div class="admin-welcome-icon">
+        <span class="material-symbols-outlined">dashboard</span>
+    </div>
+
+    <div>
+        <h3>Yönetim paneli hazır</h3>
+        <p>
+            Sistem istatistiklerini görüntüleyebilir ve kullanıcı hesaplarını
+            buradan yönetebilirsiniz.
+        </p>
+    </div>
+
+</section>
+
+<section class="admin-info-card">
+
+    <div class="admin-info-card-icon">
+        <span class="material-symbols-outlined">group</span>
+    </div>
+
+    <div>
+        <h3>Kullanıcı Yönetimi</h3>
+        <p>Kayıtlı kullanıcıları görüntüleyebilir ve hesaplarını yönetebilirsiniz.</p>
+
+        <a asp-controller="Admin" asp-action="Users">
+            Kullanıcılara Git
+            <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+    </div>
+
+</section>
