@@ -106,6 +106,12 @@ namespace IdentiyMail.Web.Controllers
                 return View(model);
             }
 
+            if (!user.IsActive)
+            {
+                ModelState.AddModelError(string.Empty, "Hesabınız devre dışı bırakılmış. Yöneticiyle iletişime geçebilirsiniz.");
+                return View(model);
+            }
+
             var result = await _signInManager.PasswordSignInAsync(
                 user, 
                 model.Password, 

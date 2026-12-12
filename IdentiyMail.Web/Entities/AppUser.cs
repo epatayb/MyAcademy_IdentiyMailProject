@@ -7,6 +7,7 @@ namespace IdentiyMail.Web.Entities
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
         public string? ProfileImageUrl { get; set; }
+        public bool IsActive { get; set; } = true;
 
         public List<UserMessage> SentMessages { get; set; } = new();
         public List<UserMessage> ReceivedMessages { get; set; } = new();

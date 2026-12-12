@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using IdentiyMail.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IdentiyMail.Web.Controllers
@@ -7,10 +8,19 @@ namespace IdentiyMail.Web.Controllers
     [Route("Admin")]
     public class AdminController : Controller
     {
-        [HttpGet("")]
-        public IActionResult Index()
+        private readonly IAdminDashboardService _adminDashboardService;
+
+        public AdminController(IAdminDashboardService adminDashboardService)
         {
-            return View();
+            _adminDashboardService = adminDashboardService;
+        }
+
+        [HttpGet("")]
+        public async Task<IActionResult> Index(int days = 7)
+        {
+            var model = await _adminDashboardService.GetDashboardAsync(days);
+
+            return View(model);
         }
 
         [HttpGet("Users")]
