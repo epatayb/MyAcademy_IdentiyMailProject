@@ -1,45 +1,268 @@
-﻿@{
+﻿@model IdentiyMail.Web.ViewModels.AdminViewModels.AdminDashboardViewModel
+
+@{
     ViewData["Title"] = "Genel Bakış";
+
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
 }
 
 <div class="admin-page-heading">
     <div>
         <span class="admin-eyebrow">YÖNETİM MERKEZİ</span>
         <h2>Genel Bakış</h2>
-        <p>Identity Mail sisteminin yönetim alanına hoş geldiniz.</p>
+        <p>Identity Mail sisteminin genel durumunu buradan takip edebilirsiniz.</p>
     </div>
 </div>
 
-<section class="admin-welcome-card">
+<!-- İstatistik Kartları -->
+<section class="admin-stats-grid">
 
-    <div class="admin-welcome-icon">
-        <span class="material-symbols-outlined">dashboard</span>
-    </div>
+    <article class="admin-stat-card">
+        <div class="admin-stat-card-header">
+            <span class="admin-stat-label">Toplam kullanıcı</span>
+            <div class="admin-stat-icon is-blue">
+                <span class="material-symbols-outlined">groups</span>
+            </div>
+        </div>
+        <div class="admin-stat-value">@Model.TotalUsers.ToString("N0", culture)</div>
+        <p class="admin-stat-note">Sisteme kayıtlı tüm hesaplar</p>
+    </article>
 
-    <div>
-        <h3>Yönetim paneli hazır</h3>
-        <p>
-            Sistem istatistiklerini görüntüleyebilir ve kullanıcı hesaplarını
-            buradan yönetebilirsiniz.
+    <article class="admin-stat-card">
+        <div class="admin-stat-card-header">
+            <span class="admin-stat-label">Aktif kullanıcı</span>
+            <div class="admin-stat-icon is-green">
+                <span class="material-symbols-outlined">person_check</span>
+            </div>
+        </div>
+        <div class="admin-stat-value">@Model.ActiveUsers.ToString("N0", culture)</div>
+        <p class="admin-stat-note">
+            <strong>@Model.InactiveUsers</strong> pasif hesap
         </p>
+    </article>
+
+    <article class="admin-stat-card">
+        <div class="admin-stat-card-header">
+            <span class="admin-stat-label">Toplam mesaj</span>
+            <div class="admin-stat-icon is-purple">
+                <span class="material-symbols-outlined">mail</span>
+            </div>
+        </div>
+        <div class="admin-stat-value">@Model.TotalMessages.ToString("N0", culture)</div>
+        <p class="admin-stat-note">Sistemdeki toplam mesaj kaydı</p>
+    </article>
+
+    <article class="admin-stat-card">
+        <div class="admin-stat-card-header">
+            <span class="admin-stat-label">Toplam taslak</span>
+            <div class="admin-stat-icon is-orange">
+                <span class="material-symbols-outlined">draft</span>
+            </div>
+        </div>
+        <div class="admin-stat-value">@Model.TotalDrafts.ToString("N0", culture)</div>
+        <p class="admin-stat-note">Kaydedilmiş taslak mesajlar</p>
+    </article>
+
+</section>
+
+<!-- Mesaj Trafiği -->
+<section class="admin-dashboard-panel admin-chart-panel">
+
+    <div class="admin-panel-heading">
+        <div>
+            <h3>Mesaj trafiği</h3>
+            <p>Günlük gönderilen mesaj sayısı</p>
+        </div>
+
+        <div class="admin-period-switch">
+            <a asp-controller="Admin"
+               asp-action="Index"
+               asp-route-days="7"
+               class="@(Model.SelectedPeriod == 7 ? "is-active" : "")">
+                7 gün
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               asp-route-days="30"
+               class="@(Model.SelectedPeriod == 30 ? "is-active" : "")">
+                30 gün
+            </a>
+        </div>
+    </div>
+
+    <div class="admin-chart-container">
+        <canvas id="messageTrafficChart"
+                aria-label="Günlük mesaj trafiği grafiği"
+                role="img">
+        </canvas>
     </div>
 
 </section>
 
-<section class="admin-info-card">
+<!-- Sistem Özeti -->
+<section class="admin-dashboard-panel admin-system-panel">
 
-    <div class="admin-info-card-icon">
-        <span class="material-symbols-outlined">group</span>
+    <div class="admin-panel-heading">
+        <div>
+            <h3>Sistem özeti</h3>
+            <p>Yönetim ve mesajlaşma istatistikleri</p>
+        </div>
     </div>
 
-    <div>
-        <h3>Kullanıcı Yönetimi</h3>
-        <p>Kayıtlı kullanıcıları görüntüleyebilir ve hesaplarını yönetebilirsiniz.</p>
+    <div class="admin-system-grid">
 
-        <a asp-controller="Admin" asp-action="Users">
-            Kullanıcılara Git
-            <span class="material-symbols-outlined">arrow_forward</span>
-        </a>
+        <div class="admin-system-item">
+            <div class="admin-system-icon is-purple">
+                <span class="material-symbols-outlined">admin_panel_settings</span>
+            </div>
+            <div>
+                <span class="admin-system-label">Yönetici hesabı</span>
+                <strong>@Model.AdminCount</strong>
+            </div>
+        </div>
+
+        <div class="admin-system-item">
+            <div class="admin-system-icon is-orange">
+                <span class="material-symbols-outlined">mark_email_unread</span>
+            </div>
+            <div>
+                <span class="admin-system-label">Okunmamış mesaj</span>
+                <strong>@Model.UnreadMessages.ToString("N0", culture)</strong>
+            </div>
+        </div>
+
+        <div class="admin-system-item admin-system-link">
+            <div class="admin-system-icon is-blue">
+                <span class="material-symbols-outlined">manage_accounts</span>
+            </div>
+            <div>
+                <span class="admin-system-label">Kullanıcı işlemleri</span>
+                <a asp-controller="Admin" asp-action="Users">
+                    Kullanıcıları yönet
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
     </div>
 
 </section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const canvas = document.getElementById("messageTrafficChart");
+
+            if (!canvas || typeof Chart === "undefined") {
+                return;
+            }
+
+            const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                            Model.DailyMessages.Select(x => x.Date.ToString("dd MMM", culture))
+                    ));
+
+        const values = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                        Model.DailyMessages.Select(x => x.Count)
+                ));
+
+        const ctx = canvas.getContext("2d");
+
+            const gradient = ctx.createLinearGradient(0, 0, 0, 280);
+            gradient.addColorStop(0, "rgba(37, 99, 235, 0.20)");
+            gradient.addColorStop(1, "rgba(37, 99, 235, 0.01)");
+
+            new Chart(ctx, {
+                type: "line",
+
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Gönderilen mesaj",
+                        data: values,
+
+                        borderColor: "#2563eb",
+                        backgroundColor: gradient,
+
+                        borderWidth: 2.5,
+                        fill: true,
+                        tension: 0.35,
+
+                        pointRadius: values.length > 7 ? 0 : 3,
+                        pointHoverRadius: 5,
+                        pointBackgroundColor: "#ffffff",
+                        pointBorderColor: "#2563eb",
+                        pointBorderWidth: 2
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        intersect: false,
+                        mode: "index"
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+                            backgroundColor: "#172033",
+                            padding: 12,
+                            displayColors: false,
+
+                            callbacks: {
+                                label: function (context) {
+                                    return context.parsed.y + " mesaj";
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            },
+                            ticks: {
+                                color: "#98a2b3",
+                                maxTicksLimit: 8,
+                                maxRotation: 0
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+                            suggestedMax: Math.max(...values, 1),
+
+                            ticks: {
+                                precision: 0,
+                                color: "#98a2b3",
+                                padding: 10
+                            },
+
+                            grid: {
+                                color: "#eef1f5",
+                                drawTicks: false
+                            },
+
+                            border: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

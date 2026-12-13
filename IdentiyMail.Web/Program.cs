@@ -54,6 +54,8 @@ builder.Services.AddHostedService<TrashCleanupBackgroundService>();
 
 builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
 
+builder.Services.AddScoped<IAdminUserService, AdminUserService>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

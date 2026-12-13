@@ -1,6 +1,7 @@
 ﻿using IdentiyMail.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace IdentiyMail.Web.Controllers
 {
@@ -9,12 +10,15 @@ namespace IdentiyMail.Web.Controllers
     public class AdminController : Controller
     {
         private readonly IAdminDashboardService _adminDashboardService;
+        private readonly IAdminUserService _adminUserService;
 
-        public AdminController(IAdminDashboardService adminDashboardService)
+        public AdminController(IAdminDashboardService adminDashboardService, IAdminUserService adminUserService)
         {
             _adminDashboardService = adminDashboardService;
+            _adminUserService = adminUserService;
         }
 
+        #region Genel bakış
         [HttpGet("")]
         public async Task<IActionResult> Index(int days = 7)
         {
@@ -22,11 +26,16 @@ namespace IdentiyMail.Web.Controllers
 
             return View(model);
         }
+        #endregion
 
+        #region Kullanıcı Yönetimi
         [HttpGet("Users")]
-        public IActionResult Users()
+        public async Task<IActionResult> Users(string? search, string role = "all", string status = "all", int page = 1)
         {
-            return View();
+            var model = await _adminUserService.GetUsersAsync(search, role, status, page);
+
+            return View(model);
         }
+        #endregion
     }
 }

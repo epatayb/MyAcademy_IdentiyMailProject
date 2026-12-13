@@ -1,24 +1,255 @@
-﻿@{
+﻿@model IdentiyMail.Web.ViewModels.AdminViewModels.AdminUsersViewModel
+
+@{
     ViewData["Title"] = "Kullanıcılar";
+
+    var startPage = Math.Max(1, Model.CurrentPage - 2);
+    var endPage = Math.Min(Model.TotalPages, Model.CurrentPage + 2);
 }
 
 <div class="admin-page-heading">
     <div>
         <span class="admin-eyebrow">HESAP YÖNETİMİ</span>
         <h2>Kullanıcılar</h2>
-        <p>Sistemde kayıtlı kullanıcı hesaplarını buradan yönetebilirsiniz.</p>
+        <p>Sistemde kayıtlı kullanıcıları görüntüleyebilir ve hesaplarını yönetebilirsiniz.</p>
     </div>
 </div>
 
-<div class="admin-empty-state">
+<!-- Arama ve Filtreler -->
+<section class="admin-users-toolbar">
 
-    <span class="material-symbols-outlined">manage_accounts</span>
+    <form asp-controller="Admin"
+          asp-action="Users"
+          method="get"
+          class="admin-users-filter-form">
 
-    <h3>Kullanıcı yönetimi hazırlanıyor</h3>
+        <div class="admin-users-search">
+            <span class="material-symbols-outlined">search</span>
 
-    <p>
-        Kullanıcı listesi, arama, filtreleme ve hesap işlemleri
-        bir sonraki aşamada eklenecek.
-    </p>
+            <input type="text"
+                   name="search"
+                   value="@Model.SearchTerm"
+                   placeholder="İsim veya e-posta ara..." />
+        </div>
 
-</div>
+        <select name="role" class="admin-filter-select">
+            <option value="all"
+                    selected="@(Model.RoleFilter == "all" ? "selected" : null)">
+                Tüm roller
+            </option>
+
+            <option value="user"
+                    selected="@(Model.RoleFilter == "user" ? "selected" : null)">
+                Kullanıcı
+            </option>
+
+            <option value="admin"
+                    selected="@(Model.RoleFilter == "admin" ? "selected" : null)">
+                Admin
+            </option>
+        </select>
+
+        <select name="status" class="admin-filter-select">
+            <option value="all"
+                    selected="@(Model.StatusFilter == "all" ? "selected" : null)">
+                Tüm hesaplar
+            </option>
+
+            <option value="active"
+                    selected="@(Model.StatusFilter == "active" ? "selected" : null)">
+                Aktif
+            </option>
+
+            <option value="inactive"
+                    selected="@(Model.StatusFilter == "inactive" ? "selected" : null)">
+                Pasif
+            </option>
+        </select>
+
+        <button type="submit" class="admin-filter-button">
+            Filtrele
+        </button>
+
+        <a asp-controller="Admin"
+           asp-action="Users"
+           class="admin-clear-filter">
+            Temizle
+        </a>
+
+    </form>
+
+</section>
+
+<!-- Kullanıcı Tablosu -->
+<section class="admin-users-table-panel">
+
+    <div class="admin-users-table-heading">
+        <div>
+            <h3>Kullanıcı listesi</h3>
+            <p>@Model.TotalUsers kullanıcı bulundu</p>
+        </div>
+
+        <span class="admin-users-total">
+            @Model.TotalUsers kayıt
+        </span>
+    </div>
+
+    @if (Model.Users.Any())
+    {
+        <div class="admin-users-table-wrapper">
+
+            <table class="admin-users-table">
+
+                <thead>
+                    <tr>
+                        <th>Kullanıcı</th>
+                        <th>E-posta</th>
+                        <th>Rol</th>
+                        <th>Hesap durumu</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        var initials = string.Join("",
+                        user.FullName
+                        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                        .Take(2)
+                        .Select(x => x.Substring(0, 1)))
+                        .ToUpperInvariant();
+
+                        <tr>
+                            <td>
+                                <div class="admin-user-cell">
+
+                                    <div class="admin-user-avatar">
+                                        @(string.IsNullOrEmpty(initials) ? "?" : initials)
+                                    </div>
+
+                                    <div class="admin-user-info">
+                                        <strong>@user.FullName</strong>
+                                        <span>Hesap #@user.Id</span>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="admin-user-email">
+                                    @user.Email
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="admin-user-roles">
+                                    @if (user.Roles.Any())
+                                    {
+                                        @foreach (var role in user.Roles)
+                                        {
+                                            <span class="admin-role-badge @(role == "Admin" ? "is-admin" : "is-user")">
+                                                @(role == "Admin" ? "Yönetici" : role == "User" ? "Kullanıcı" : role)
+                                            </span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="admin-role-badge">
+                                            Atanmamış
+                                        </span>
+                                    }
+                                </div>
+                            </td>
+
+                            <td>
+                                @if (user.IsActive)
+                                {
+                                    <span class="admin-status-badge is-active">
+                                        <span></span>
+                                        Aktif
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="admin-status-badge is-inactive">
+                                        <span></span>
+                                        Pasif
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Sayfalama -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="admin-pagination">
+
+                <div class="admin-pagination-info">
+                    Sayfa @Model.CurrentPage / @Model.TotalPages
+                </div>
+
+                <div class="admin-pagination-controls">
+
+                    @if (Model.CurrentPage > 1)
+                    {
+                        <a asp-action="Users"
+                           asp-route-search="@Model.SearchTerm"
+                           asp-route-role="@Model.RoleFilter"
+                           asp-route-status="@Model.StatusFilter"
+                           asp-route-page="@(Model.CurrentPage - 1)">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </a>
+                    }
+
+                    @for (var pageNumber = startPage; pageNumber <= endPage; pageNumber++)
+                    {
+                        <a asp-action="Users"
+                           asp-route-search="@Model.SearchTerm"
+                           asp-route-role="@Model.RoleFilter"
+                           asp-route-status="@Model.StatusFilter"
+                           asp-route-page="@pageNumber"
+                           class="@(pageNumber == Model.CurrentPage ? "is-active" : "")">
+                            @pageNumber
+                        </a>
+                    }
+
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <a asp-action="Users"
+                           asp-route-search="@Model.SearchTerm"
+                           asp-route-role="@Model.RoleFilter"
+                           asp-route-status="@Model.StatusFilter"
+                           asp-route-page="@(Model.CurrentPage + 1)">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="admin-users-empty">
+
+            <span class="material-symbols-outlined">person_search</span>
+
+            <h3>Kullanıcı bulunamadı</h3>
+
+            <p>Arama veya filtre kriterlerine uygun bir hesap bulunmuyor.</p>
+
+            <a asp-controller="Admin" asp-action="Users">
+                Filtreleri temizle
+            </a>
+
+        </div>
+    }
+
+</section>
