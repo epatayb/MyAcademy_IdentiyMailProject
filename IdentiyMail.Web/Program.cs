@@ -25,6 +25,11 @@ builder.Services.AddIdentity<AppUser, AppRole>(options =>
     .AddErrorDescriber<CustomErrorDescriber>()
     .AddDefaultTokenProviders();
 
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+    options.ValidationInterval = TimeSpan.FromMinutes(1);
+});
+
 builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
 {
     options.TokenLifespan = TimeSpan.FromMinutes(30);

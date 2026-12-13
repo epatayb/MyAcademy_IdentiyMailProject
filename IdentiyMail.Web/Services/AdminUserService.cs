@@ -259,6 +259,17 @@ namespace IdentiyMail.Web.Services
                 };
             }
 
+            var stampResult = await _userManager.UpdateSecurityStampAsync(user);
+
+            if (!stampResult.Succeeded)
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = "Kullanıcının oturumları geçersizleştirilemedi. Rol değiştirilemedi."
+                };
+            }
+
             if (managedRoles.Any())
             {
                 var removeResult = await _userManager.RemoveFromRolesAsync(
@@ -372,7 +383,7 @@ namespace IdentiyMail.Web.Services
 
             user.IsActive = isActive;
 
-            var updateResult = await _userManager.UpdateAsync(user);
+            var updateResult = await _userManager.UpdateSecurityStampAsync(user);
 
             if (!updateResult.Succeeded)
             {
