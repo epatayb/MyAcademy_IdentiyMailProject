@@ -1641,3 +1641,59 @@
         font-size: 21px;
     }
 }
+
+
+
+/* ==============================
+   ADMIN PAGE HEADING USER
+============================== */
+
+.admin-topbar {
+    display: none;
+    background: transparent;
+    border-bottom: 0;
+}
+
+.admin-page-heading-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-page-heading-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.admin-page-heading-meta .admin-user-chip {
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+@media (max-width: 1200px) {
+    .admin-topbar {
+        display: flex;
+        background: var(--admin-background);
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .admin-page-heading-meta {
+        gap: 8px;
+    }
+
+    .admin-page-heading-meta .admin-user-chip {
+        gap: 5px;
+        font-size: 11px;
+    }
+
+    .admin-page-heading-meta .admin-user-chip .material-symbols-outlined {
+        font-size: 17px;
+    }
+}
