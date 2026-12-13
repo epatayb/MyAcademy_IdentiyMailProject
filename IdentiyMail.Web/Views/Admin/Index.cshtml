@@ -7,8 +7,16 @@
 }
 
 <div class="admin-page-heading">
-    <div>
-        <span class="admin-eyebrow">YÖNETİM MERKEZİ</span>
+    <div class="admin-page-heading-content">
+        <div class="admin-page-heading-meta">
+            <span class="admin-eyebrow">YÖNETİM MERKEZİ</span>
+
+            <div class="admin-user-chip">
+                <span class="material-symbols-outlined">admin_panel_settings</span>
+                <span>@User.Identity?.Name</span>
+            </div>
+        </div>
+
         <h2>Genel Bakış</h2>
         <p>Identity Mail sisteminin genel durumunu buradan takip edebilirsiniz.</p>
     </div>
