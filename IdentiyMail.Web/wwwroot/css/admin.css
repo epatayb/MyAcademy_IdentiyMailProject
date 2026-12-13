@@ -1420,3 +1420,224 @@
     .admin-user-detail-link .material-symbols-outlined {
         font-size: 17px;
     }
+
+
+/* ==============================
+   ADMIN RESPONSIVE NAVIGATION
+============================== */
+
+.admin-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-sidebar-close,
+.admin-mobile-menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--admin-text);
+    cursor: pointer;
+}
+
+.admin-sidebar-close:hover,
+.admin-mobile-menu:hover {
+    background: var(--admin-primary-light);
+    color: var(--admin-primary);
+}
+
+.admin-sidebar-close .material-symbols-outlined,
+.admin-mobile-menu .material-symbols-outlined {
+    font-size: 23px;
+}
+
+.admin-mobile-brand {
+    display: none;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: var(--admin-text);
+    text-decoration: none;
+}
+
+.admin-mobile-brand:hover {
+    color: var(--admin-text);
+}
+
+.admin-mobile-brand .admin-brand-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 10px;
+}
+
+.admin-mobile-brand .admin-brand-icon .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.admin-mobile-brand .admin-brand-text strong {
+    font-size: 13px;
+}
+
+.admin-mobile-brand .admin-brand-text small {
+    font-size: 10px;
+}
+
+.admin-sidebar-overlay {
+    display: none;
+}
+
+.admin-topbar {
+    justify-content: flex-end;
+    min-height: 72px;
+}
+
+.admin-body.admin-sidebar-open {
+    overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+    .admin-shell {
+        display: block;
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1050;
+        width: 260px;
+        max-width: calc(100vw - 48px);
+        height: 100vh;
+        height: 100dvh;
+        padding: 26px 18px 18px;
+        border-right: 1px solid var(--admin-border);
+        border-bottom: 0;
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .admin-sidebar-header {
+        align-items: flex-start;
+    }
+
+    .admin-brand {
+        padding: 0 5px 28px;
+    }
+
+    .admin-sidebar-close {
+        display: inline-flex;
+        flex: 0 0 40px;
+        margin-top: -7px;
+    }
+
+    .admin-nav-label {
+        display: block;
+    }
+
+    .admin-nav {
+        flex-direction: column;
+        gap: 6px;
+        overflow: visible;
+    }
+
+    .admin-nav-item {
+        flex: initial;
+        white-space: normal;
+    }
+
+    .admin-sidebar-footer {
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--admin-border);
+    }
+
+    .admin-back-link {
+        padding: 11px 10px;
+    }
+
+    .admin-sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(15, 23, 42, .38);
+    }
+
+    .admin-sidebar-overlay.is-open {
+        display: block;
+    }
+
+    .admin-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        justify-content: space-between;
+        min-height: 64px;
+        padding: 10px 18px;
+        gap: 12px;
+    }
+
+    .admin-mobile-menu {
+        display: inline-flex;
+        flex: 0 0 40px;
+    }
+
+    .admin-mobile-brand {
+        display: flex;
+        flex: 1;
+    }
+
+    .admin-content {
+        padding: 24px 18px 32px;
+    }
+}
+
+@media (max-width: 520px) {
+    .admin-topbar {
+        align-items: center;
+        flex-direction: row;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .admin-user-chip {
+        max-width: 120px;
+        gap: 6px;
+        padding: 7px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .admin-user-chip > span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .admin-user-chip .material-symbols-outlined {
+        flex: 0 0 auto;
+        font-size: 18px;
+    }
+
+    .admin-content {
+        padding: 22px 16px 28px;
+    }
+
+    .admin-page-heading {
+        margin-bottom: 22px;
+    }
+
+    .admin-page-heading h2 {
+        font-size: 21px;
+    }
+}
