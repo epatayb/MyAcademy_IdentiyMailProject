@@ -28,24 +28,35 @@
 
     <div class="admin-shell">
 
-        <aside class="admin-sidebar">
+        <aside class="admin-sidebar" id="adminSidebar">
 
-            <div class="admin-brand">
-                <a asp-controller="Admin" asp-action="Index">
-                    <span class="admin-brand-icon">
-                        <span class="material-symbols-outlined">mail</span>
-                    </span>
+            <div class="admin-sidebar-header">
 
-                    <span class="admin-brand-text">
-                        <strong>Identity Mail</strong>
-                        <small>Yönetim Paneli</small>
-                    </span>
-                </a>
+                <div class="admin-brand">
+                    <a asp-controller="Admin" asp-action="Index">
+                        <span class="admin-brand-icon">
+                            <span class="material-symbols-outlined">mail</span>
+                        </span>
+
+                        <span class="admin-brand-text">
+                            <strong>Identity Mail</strong>
+                            <small>Yönetim Paneli</small>
+                        </span>
+                    </a>
+                </div>
+
+                <button type="button"
+                        class="admin-sidebar-close"
+                        id="adminSidebarClose"
+                        aria-label="Menüyü kapat">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+
             </div>
 
             <span class="admin-nav-label">YÖNETİM</span>
 
-            <nav class="admin-nav">
+            <nav class="admin-nav" aria-label="Yönetim menüsü">
 
                 <a asp-controller="Admin"
                    asp-action="Index"
@@ -79,13 +90,33 @@
 
         </aside>
 
+        <div class="admin-sidebar-overlay" id="adminSidebarOverlay"></div>
+
         <div class="admin-main">
 
             <header class="admin-topbar">
 
-                <div>
-                    <h1>@ViewData["Title"]</h1>
-                </div>
+                <button type="button"
+                        class="admin-mobile-menu"
+                        id="adminSidebarOpen"
+                        aria-label="Menüyü aç"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="admin-mobile-brand">
+                    <span class="admin-brand-icon">
+                        <span class="material-symbols-outlined">mail</span>
+                    </span>
+
+                    <span class="admin-brand-text">
+                        <strong>Identity Mail</strong>
+                        <small>Yönetim Paneli</small>
+                    </span>
+                </a>
 
                 <div class="admin-user-chip">
                     <span class="material-symbols-outlined">admin_panel_settings</span>
@@ -101,6 +132,8 @@
         </div>
 
     </div>
+
+    <script src="~/js/admin.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 
