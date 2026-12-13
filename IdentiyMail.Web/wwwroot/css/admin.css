@@ -1667,13 +1667,14 @@
     width: 100%;
 }
 
-.admin-page-heading-meta .admin-user-chip {
-    flex: 0 0 auto;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-}
+    .admin-page-heading-meta .admin-user-chip {
+        flex: 0 0 auto;
+        padding: 8px 13px;
+        border: 1px solid rgba(255, 255, 255, .9);
+        border-radius: 12px;
+        background: linear-gradient( 135deg, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .72) 100% );
+        box-shadow: 0 2px 8px rgba(16, 24, 40, .04);
+    }
 
 @media (max-width: 1200px) {
     .admin-topbar {
