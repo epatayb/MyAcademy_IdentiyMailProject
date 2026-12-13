@@ -1,4 +1,5 @@
-﻿using IdentiyMail.Web.Services;
+﻿using System.Security.Claims;
+using IdentiyMail.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -28,7 +29,7 @@ namespace IdentiyMail.Web.Controllers
         }
         #endregion
 
-        #region Kullanıcı Yönetimi
+        #region Kullanıcı listesi
         [HttpGet("Users")]
         public async Task<IActionResult> Users(string? search, string role = "all", string status = "all", int page = 1)
         {
@@ -36,6 +37,81 @@ namespace IdentiyMail.Web.Controllers
 
             return View(model);
         }
+        #endregion
+
+        #region Kullanıcı detayları
+
+        [HttpGet("Users/{id:int}")]
+        public async Task<IActionResult> UserDetails(int id)
+        {
+            if (!TryGetCurrentAdminId(out var currentAdminId))
+                return Forbid();
+
+            var model = await _adminUserService.GetUserDetailsAsync(
+                id,
+                currentAdminId);
+
+            if (model == null)
+                return NotFound();
+
+            return View(model);
+        }
+
+        #endregion
+
+        #region Kullanıcı işlemleri
+
+        [HttpPost("Users/{id:int}/Role")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateUserRole(
+            int id,
+            string? role)
+        {
+            if (!TryGetCurrentAdminId(out var currentAdminId))
+                return Forbid();
+
+            var result = await _adminUserService.UpdateRoleAsync(
+                id,
+                role,
+                currentAdminId);
+
+            TempData[result.Succeeded ? "AdminSuccess" : "AdminError"] =
+                result.Message;
+
+            return RedirectToAction(nameof(UserDetails), new { id });
+        }
+
+        [HttpPost("Users/{id:int}/Status")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateUserStatus(
+            int id,
+            bool isActive)
+        {
+            if (!TryGetCurrentAdminId(out var currentAdminId))
+                return Forbid();
+
+            var result = await _adminUserService.UpdateActiveStatusAsync(
+                id,
+                isActive,
+                currentAdminId);
+
+            TempData[result.Succeeded ? "AdminSuccess" : "AdminError"] =
+                result.Message;
+
+            return RedirectToAction(nameof(UserDetails), new { id });
+        }
+
+        #endregion
+
+        #region Yardımcı metotlar
+
+        private bool TryGetCurrentAdminId(out int userId)
+        {
+            return int.TryParse(
+                User.FindFirstValue(ClaimTypes.NameIdentifier),
+                out userId);
+        }
+
         #endregion
     }
 }

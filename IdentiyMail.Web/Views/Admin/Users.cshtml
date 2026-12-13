@@ -106,6 +106,7 @@
                         <th>E-posta</th>
                         <th>Rol</th>
                         <th>Hesap durumu</th>
+                        <th>İşlem</th>
                     </tr>
                 </thead>
 
@@ -176,6 +177,16 @@
                                         Pasif
                                     </span>
                                 }
+                            </td>
+
+                            <td>
+                                <a asp-controller="Admin"
+                                   asp-action="UserDetails"
+                                   asp-route-id="@user.Id"
+                                   class="admin-user-detail-link">
+                                    Detaylar
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </a>
                             </td>
                         </tr>
                     }

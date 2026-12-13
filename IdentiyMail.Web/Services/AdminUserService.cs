@@ -1,16 +1,20 @@
 ﻿using IdentiyMail.Web.Context;
+using IdentiyMail.Web.Entities;
 using IdentiyMail.Web.ViewModels.AdminViewModels;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace IdentiyMail.Web.Services
 {
     public class AdminUserService : IAdminUserService
     {
         private readonly AppDbContext _context;
+        private readonly UserManager<AppUser> _userManager;
 
-        public AdminUserService(AppDbContext context)
+        public AdminUserService(AppDbContext context, UserManager<AppUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         #region Kullanıcı listeleme
@@ -137,6 +141,254 @@ namespace IdentiyMail.Web.Services
                 TotalUsers = totalUsers,
                 TotalPages = totalPages,
                 Users = userItems
+            };
+        }
+
+        #endregion
+
+
+        #region Kullanıcı detayları
+
+        public async Task<AdminUserDetailsViewModel?> GetUserDetailsAsync(
+            int id,
+            int currentAdminId)
+        {
+            var user = await _userManager.FindByIdAsync(id.ToString());
+
+            if (user == null)
+                return null;
+
+            var roles = await _userManager.GetRolesAsync(user);
+
+            var adminUsers = await _userManager.GetUsersInRoleAsync("Admin");
+
+            var isAdmin = roles.Contains("Admin");
+
+            var activeAdminCount = adminUsers.Count(x => x.IsActive);
+
+            var isLastAdmin = isAdmin &&
+                (adminUsers.Count <= 1 ||
+                 (user.IsActive && activeAdminCount <= 1));
+
+            return new AdminUserDetailsViewModel
+            {
+                Id = user.Id,
+                FullName = $"{user.FirstName} {user.LastName}".Trim(),
+                Email = user.Email ?? string.Empty,
+                UserName = user.UserName ?? string.Empty,
+                IsActive = user.IsActive,
+                IsCurrentUser = user.Id == currentAdminId,
+                IsLastAdmin = isLastAdmin,
+                SelectedRole = isAdmin ? "Admin" : "User",
+                Roles = roles.ToList()
+            };
+        }
+
+        #endregion
+
+        #region Kullanıcı rolü değiştirme
+
+        public async Task<AdminUserOperationResult> UpdateRoleAsync(
+            int userId,
+            string? role,
+            int currentAdminId)
+        {
+            var selectedRole = role?.Trim();
+
+            if (selectedRole != "Admin" && selectedRole != "User")
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = "Geçersiz kullanıcı rolü."
+                };
+            }
+
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+
+            if (user == null)
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = "Kullanıcı bulunamadı."
+                };
+            }
+
+            // Yönetici kendi hesabının rolünü düşüremez.
+            if (user.Id == currentAdminId && selectedRole != "Admin")
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = "Kendi yönetici rolünüzü değiştiremezsiniz."
+                };
+            }
+
+            var currentRoles = await _userManager.GetRolesAsync(user);
+
+            // Son yönetici koruması
+            if (selectedRole == "User" && currentRoles.Contains("Admin"))
+            {
+                var adminUsers = await _userManager.GetUsersInRoleAsync("Admin");
+
+                var activeAdminCount = adminUsers.Count(x => x.IsActive);
+
+                if (adminUsers.Count <= 1 ||
+                    (user.IsActive && activeAdminCount <= 1))
+                {
+                    return new AdminUserOperationResult
+                    {
+                        Succeeded = false,
+                        Message = "Sistemdeki son aktif yönetici hesabının rolü değiştirilemez."
+                    };
+                }
+            }
+
+            // Yalnızca uygulamanın yönettiği iki rolü değiştiriyoruz.
+            var managedRoles = currentRoles
+                .Where(x => x == "Admin" || x == "User")
+                .ToList();
+
+            if (managedRoles.Count == 1 && managedRoles[0] == selectedRole)
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = true,
+                    Message = "Kullanıcının rolü zaten seçilen rol."
+                };
+            }
+
+            if (managedRoles.Any())
+            {
+                var removeResult = await _userManager.RemoveFromRolesAsync(
+                    user,
+                    managedRoles);
+
+                if (!removeResult.Succeeded)
+                {
+                    return new AdminUserOperationResult
+                    {
+                        Succeeded = false,
+                        Message = string.Join(" ", removeResult.Errors.Select(x => x.Description))
+                    };
+                }
+            }
+
+            var addResult = await _userManager.AddToRoleAsync(user, selectedRole);
+
+            if (!addResult.Succeeded)
+            {
+                // Yeni rol atanamazsa önceki rolleri geri yüklemeyi deniyoruz.
+                if (managedRoles.Any())
+                {
+                    var restoreResult = await _userManager.AddToRolesAsync(
+                        user,
+                        managedRoles);
+
+                    if (!restoreResult.Succeeded)
+                    {
+                        return new AdminUserOperationResult
+                        {
+                            Succeeded = false,
+                            Message = "Rol değiştirilemedi ve önceki roller geri yüklenemedi. Hesabı kontrol edin."
+                        };
+                    }
+                }
+
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = string.Join(" ", addResult.Errors.Select(x => x.Description))
+                };
+            }
+
+            return new AdminUserOperationResult
+            {
+                Succeeded = true,
+                Message = "Kullanıcı rolü başarıyla güncellendi."
+            };
+        }
+
+        #endregion
+
+        #region Hesap durumu değiştirme
+
+        public async Task<AdminUserOperationResult> UpdateActiveStatusAsync(
+            int userId,
+            bool isActive,
+            int currentAdminId)
+        {
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+
+            if (user == null)
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = "Kullanıcı bulunamadı."
+                };
+            }
+
+            // Yönetici kendi hesabını pasifleştiremez.
+            if (!isActive && user.Id == currentAdminId)
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = "Kendi hesabınızı pasifleştiremezsiniz."
+                };
+            }
+
+            if (user.IsActive == isActive)
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = true,
+                    Message = "Hesap durumu zaten seçilen durumda."
+                };
+            }
+
+            if (!isActive)
+            {
+                var roles = await _userManager.GetRolesAsync(user);
+
+                if (roles.Contains("Admin"))
+                {
+                    var adminUsers = await _userManager.GetUsersInRoleAsync("Admin");
+
+                    var activeAdminCount = adminUsers.Count(x => x.IsActive);
+
+                    if (adminUsers.Count <= 1 || activeAdminCount <= 1)
+                    {
+                        return new AdminUserOperationResult
+                        {
+                            Succeeded = false,
+                            Message = "Sistemdeki son aktif yönetici hesabı pasifleştirilemez."
+                        };
+                    }
+                }
+            }
+
+            user.IsActive = isActive;
+
+            var updateResult = await _userManager.UpdateAsync(user);
+
+            if (!updateResult.Succeeded)
+            {
+                return new AdminUserOperationResult
+                {
+                    Succeeded = false,
+                    Message = string.Join(" ", updateResult.Errors.Select(x => x.Description))
+                };
+            }
+
+            return new AdminUserOperationResult
+            {
+                Succeeded = true,
+                Message = isActive
+                    ? "Kullanıcı hesabı aktifleştirildi."
+                    : "Kullanıcı hesabı pasifleştirildi."
             };
         }
 

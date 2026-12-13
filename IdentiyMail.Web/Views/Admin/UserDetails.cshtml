@@ -1,0 +1,260 @@
+﻿@model IdentiyMail.Web.ViewModels.AdminViewModels.AdminUserDetailsViewModel
+
+@{
+    ViewData["Title"] = "Kullanıcı Detayı";
+
+    var initials = string.Join("",
+        Model.FullName
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(x => x.Substring(0, 1)))
+        .ToUpperInvariant();
+}
+
+<div class="admin-page-heading admin-detail-heading">
+    <div>
+        <span class="admin-eyebrow">HESAP YÖNETİMİ</span>
+        <h2>Kullanıcı Detayı</h2>
+        <p>Kullanıcı bilgilerini ve hesap yetkilerini buradan yönetebilirsiniz.</p>
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Users"
+       class="admin-detail-back-link">
+        <span class="material-symbols-outlined">arrow_back</span>
+        Kullanıcılara dön
+    </a>
+</div>
+
+@if (TempData["AdminSuccess"] is string successMessage)
+{
+    <div class="admin-alert is-success">
+        <span class="material-symbols-outlined">check_circle</span>
+        @successMessage
+    </div>
+}
+
+@if (TempData["AdminError"] is string errorMessage)
+{
+    <div class="admin-alert is-error">
+        <span class="material-symbols-outlined">error</span>
+        @errorMessage
+    </div>
+}
+
+<!-- Kullanıcı Bilgileri -->
+<section class="admin-user-profile-panel">
+
+    <div class="admin-user-profile-avatar">
+        @(string.IsNullOrEmpty(initials) ? "?" : initials)
+    </div>
+
+    <div class="admin-user-profile-info">
+        <div class="admin-user-profile-name">
+            <h3>@Model.FullName</h3>
+
+            @if (Model.IsCurrentUser)
+            {
+                <span class="admin-self-badge">Siz</span>
+            }
+        </div>
+
+        <p>@Model.Email</p>
+
+        <span class="admin-user-id">Kullanıcı #@Model.Id</span>
+    </div>
+
+    <div class="admin-profile-status">
+        @if (Model.IsActive)
+        {
+            <span class="admin-status-badge is-active">
+                <span></span>
+                Aktif hesap
+            </span>
+        }
+        else
+        {
+            <span class="admin-status-badge is-inactive">
+                <span></span>
+                Pasif hesap
+            </span>
+        }
+    </div>
+
+</section>
+
+<div class="admin-user-detail-grid">
+
+    <!-- Hesap Bilgileri -->
+    <section class="admin-detail-card">
+
+        <div class="admin-detail-card-heading">
+            <div>
+                <h3>Hesap bilgileri</h3>
+                <p>Kullanıcının kayıtlı bilgileri</p>
+            </div>
+
+            <span class="material-symbols-outlined">person</span>
+        </div>
+
+        <div class="admin-detail-info-list">
+
+            <div class="admin-detail-info-item">
+                <span>Ad Soyad</span>
+                <strong>@Model.FullName</strong>
+            </div>
+
+            <div class="admin-detail-info-item">
+                <span>E-posta adresi</span>
+                <strong>@Model.Email</strong>
+            </div>
+
+            <div class="admin-detail-info-item">
+                <span>Kullanıcı adı</span>
+                <strong>@Model.UserName</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Rol Yönetimi -->
+    <section class="admin-detail-card">
+
+        <div class="admin-detail-card-heading">
+            <div>
+                <h3>Rol yönetimi</h3>
+                <p>Kullanıcının sistem yetkisini belirleyin.</p>
+            </div>
+
+            <span class="material-symbols-outlined">admin_panel_settings</span>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="UpdateUserRole"
+              asp-route-id="@Model.Id"
+              method="post"
+              class="admin-detail-form"
+              onsubmit="return confirm('Kullanıcının rolünü değiştirmek istiyor musunuz?');">
+
+            @Html.AntiForgeryToken()
+
+            <label for="role">Kullanıcı rolü</label>
+
+            <select id="role"
+                    name="role"
+                    class="admin-detail-select"
+                    disabled="@(Model.IsCurrentUser || Model.IsLastAdmin)">
+
+                <option value="User"
+                        selected="@(Model.SelectedRole == "User")">
+                    Kullanıcı
+                </option>
+
+                <option value="Admin"
+                        selected="@(Model.SelectedRole == "Admin")">
+                    Yönetici
+                </option>
+
+            </select>
+
+            @if (Model.IsCurrentUser)
+            {
+                <p class="admin-detail-warning">
+                    Kendi yönetici rolünüzü değiştiremezsiniz.
+                </p>
+            }
+            else if (Model.IsLastAdmin)
+            {
+                <p class="admin-detail-warning">
+                    Sistemdeki son yönetici hesabının rolü değiştirilemez.
+                </p>
+            }
+
+            <button type="submit"
+                    class="admin-detail-primary-button"
+                    disabled="@(Model.IsCurrentUser || Model.IsLastAdmin)">
+                Rolü güncelle
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Hesap Durumu -->
+    <section class="admin-detail-card admin-account-status-card">
+
+        <div class="admin-detail-card-heading">
+            <div>
+                <h3>Hesap durumu</h3>
+                <p>Kullanıcının sisteme erişimini yönetin.</p>
+            </div>
+
+            <span class="material-symbols-outlined">manage_accounts</span>
+        </div>
+
+        <div class="admin-account-status-info">
+            <div>
+                <span>Mevcut durum</span>
+
+                <strong>
+                    @(Model.IsActive ? "Aktif" : "Pasif")
+                </strong>
+            </div>
+        </div>
+
+        @if (Model.IsActive)
+        {
+            @if (Model.IsCurrentUser)
+            {
+                <p class="admin-detail-warning">
+                    Kendi hesabınızı pasifleştiremezsiniz.
+                </p>
+            }
+            else if (Model.IsLastAdmin)
+            {
+                <p class="admin-detail-warning">
+                    Sistemdeki son aktif yönetici hesabı pasifleştirilemez.
+                </p>
+            }
+            else
+            {
+                <form asp-controller="Admin"
+                      asp-action="UpdateUserStatus"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      onsubmit="return confirm('Bu hesabı pasifleştirmek istediğinizden emin misiniz?');">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="isActive" value="false" />
+
+                    <button type="submit" class="admin-detail-danger-button">
+                        <span class="material-symbols-outlined">block</span>
+                        Hesabı pasifleştir
+                    </button>
+
+                </form>
+            }
+        }
+        else
+        {
+            <form asp-controller="Admin"
+                  asp-action="UpdateUserStatus"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="isActive" value="true" />
+
+                <button type="submit" class="admin-detail-primary-button">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Hesabı aktifleştir
+                </button>
+
+            </form>
+        }
+
+    </section>
+</div>
